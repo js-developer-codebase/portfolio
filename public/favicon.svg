@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="108" fill="#0a0a0a" />
+  <rect x="14" y="14" width="484" height="484" rx="96" fill="none" stroke="#10b981" stroke-opacity="0.35" stroke-width="12" />
+  <text x="256" y="346" text-anchor="middle" font-family="Consolas, 'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="272" font-weight="700" letter-spacing="-14">
+    <tspan fill="#10b981">S</tspan><tspan fill="#ffffff">S</tspan>
+  </text>
+</svg>

@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: optional;
+}
+
+@layer base {
+  html {
+    @apply font-mono;
+    scrollbar-gutter: stable;
+  }
+}
+
+@keyframes type-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.type-caret {
+  animation: type-caret 1s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .type-caret {
+    animation: none;
+  }
+}
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --text: #000000;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --text: #ffffff;
+}
+
+html,
+body {
+  background-color: var(--overscroll-bg, var(--background));
+  color: var(--text);
+  min-height: 100%;
+  overflow-x: clip;
+}
+
+#root {
+  /* background-color is frozen for Safari overscroll; image carries the live theme. */
+  background-color: var(--overscroll-bg, var(--background));
+  background-image: linear-gradient(var(--background), var(--background));
+  min-height: 100%;
+}
+
+[data-theme-toggle][data-ssr] *,
+[data-theme-toggle][data-ssr] *::before,
+[data-theme-toggle][data-ssr] *::after {
+  transition-duration: 0ms !important;
+}
+
+html:not(.dark) [data-theme-toggle][data-ssr] input::before {
+  left: 24px;
+  background-color: var(--background);
+}
+
+html:not(.dark) [data-theme-toggle][data-ssr] input::after {
+  top: 12px;
+  right: 2px;
+  width: 1px;
+  height: 1px;
+  border-radius: 0.5px;
+  background-color: var(--text);
+}
+
+@media (max-width: 767px) {
+  /* Safari 26 samples this fixed top element's background-color for overscroll. */
+  .resizable-navbar {
+    background-color: var(--overscroll-bg, var(--background));
+  }
+}
+
+/* Best-effort: reduce long-press "Save Image" behavior on mobile */
+.no-image-save {
+  -webkit-touch-callout: none; /* iOS Safari: disable image callout */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  pointer-events: none; /* Image won't receive direct events; wrapper still will */
+}
